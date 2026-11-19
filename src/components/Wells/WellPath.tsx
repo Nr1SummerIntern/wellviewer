@@ -28,7 +28,7 @@ export function WellPath({
     const mapped = trajectory.map((p) => [
       p.east + (well.surface.east - MAP_CENTER.east),
       -(p.tvd - well.surface.elevation),
-      p.north + (well.surface.north - MAP_CENTER.north),
+      -(p.north + (well.surface.north - MAP_CENTER.north)),
     ]) as [number, number, number][];
     console.log(`Well ${well.name}: points array has ${mapped.length} points`, mapped);
     return mapped;

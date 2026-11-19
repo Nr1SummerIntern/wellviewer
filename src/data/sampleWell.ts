@@ -257,6 +257,45 @@ export const U4: Well = {
 ]
 };
 
+export const U4A: Well = {
+  id: "well-015",
+  name: "U4A",
+  summary: "U4A is the 7-inch lateral survey branching from U4 at 555 m MD and reaching 998 m MD.",
+  holeSections: makeHoleSections([
+    { name: "Lateral window", top: 555, bottom: 555, type: "Window", diameter: 7 },
+    { name: "Lateral casing", top: 555, bottom: 998, type: "Cased lateral", diameter: 7 },
+  ]),
+  surface: {
+    north: 6536033.83,
+    east: 655906.04,
+    elevation: 0,
+  },
+  survey: [
+    { md: 0,      inc: 0.00,  azi: 0.00 },
+    { md: 90,     inc: 3.23,  azi: 174.86 },
+    { md: 109,    inc: 6.40,  azi: 167.50 },
+    { md: 160,    inc: 13.61, azi: 165.82 },
+    { md: 216,    inc: 18.04, azi: 176.33 },
+    { md: 243,    inc: 18.06, azi: 170.30 },
+    { md: 316,    inc: 21.86, azi: 175.01 },
+    { md: 347,    inc: 22.26, azi: 175.58 },
+    { md: 404,    inc: 32.68, azi: 172.10 },
+    { md: 470,    inc: 41.96, azi: 168.44 },
+    { md: 519.2,  inc: 44.50, azi: 171.82 },
+    { md: 546.8,  inc: 44.91, azi: 172.35 },
+    { md: 555, inc: 44.88, azi: 172.35 },
+    { md: 603, inc: 52.73, azi: 165.08 },
+    { md: 649, inc: 54.91, azi: 162.94 },
+    { md: 705, inc: 62.25, azi: 160.24 },
+    { md: 753, inc: 70.18, azi: 158.46 },
+    { md: 801, inc: 78.20, azi: 159.75 },
+    { md: 849, inc: 87.69, azi: 161.39 },
+    { md: 897, inc: 91.70, azi: 159.83 },
+    { md: 953, inc: 89.94, azi: 157.82 },
+    { md: 998, inc: 90.22, azi: 156.27 },
+  ],
+};
+
 export const U5: Well = {
   id: "well-006",
   name: "U5",

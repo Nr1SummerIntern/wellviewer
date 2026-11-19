@@ -24,13 +24,13 @@ export function Axes() {
       <Line
         points={[
           [0, 0, 0],
-          [0, 0, 500],
+          [0, 0, -500],
         ]}
         color="blue"
         lineWidth={3}
       />
       <Text
-        position={[0, 0, 550]}
+        position={[0, 0, -550]}
         fontSize={40}
         color="blue"
       >

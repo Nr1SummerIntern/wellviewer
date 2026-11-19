@@ -191,6 +191,39 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
     ],
     surveyNote: "The factsheet provides separate surveys for the 9 5/8-inch main bore and 7-inch lateral. The viewer currently loads one U4 trajectory; the lateral is described here but is not plotted separately. Documented accessibility is distinct from the loaded survey endpoint.",
   },
+  "well-015": {
+    source: {
+      filename: "Main-features-of-well-U4-rev.1.2-20.03.2023.pdf",
+      title: "Main features of well U4",
+      revision: "1.2",
+      date: "2023-03-20",
+    },
+    summary: "U4A is the 7-inch lateral of U4, branching through the window at 555 m MD and reaching 998 m MD.",
+    casings: [
+      {
+        name: "Lateral casing",
+        size: '7"',
+        depth: "Window at 555 m MD; lateral TD at 998 m MD",
+        specifications: [
+          { label: "Nominal weight", value: "26 lb/ft" },
+          { label: "Grade", value: "N-80" },
+          { label: "Latch couplings", value: "Three, at 900, 925 and 949 m MD" },
+        ],
+      },
+    ],
+    groups: [
+      {
+        title: "Lateral access",
+        facts: [
+          { label: "Branch", value: "U4" },
+          { label: "Window", value: "555 m MD" },
+          { label: "Lateral TD", value: "998 m MD" },
+          { label: "Latch couplings", value: "Three, at 900, 925 and 949 m MD" },
+        ],
+      },
+    ],
+  
+  },
   "well-013": {
     source: {
       filename: "Main-features-of-well-U7-rev.1.3-20.03.2023.pdf",
