@@ -183,8 +183,8 @@ export const U3: Well = {
     { name: "Directional hole", top: 240, bottom: 1082, type: "Open hole", diameter: 12.25 },
   ]),
   surface: {
-    north: 6536036.15,
-    east:  655904.11,
+    north: 6536022.97,
+    east:   655914.96,
     elevation: 0,
   },
   survey: [
@@ -301,7 +301,6 @@ export const U5: Well = {
   name: "U5",
   summary: wellFactsheets["well-006"].summary,
   holeSections: makeHoleSections([
-    { name: "Surface conductor", top: 0, bottom: 25, type: "Conductor", diameter: 30 },
     { name: "Surface casing", top: 25, bottom: 200, type: "Casing", diameter: 18.5 },
     { name: "Build section", top: 200, bottom: 373, type: "Open hole", diameter: 12.25 },
   ]),
@@ -355,7 +354,7 @@ export const U5: Well = {
 export const U5X: Well = {
   id: "well-007",
   name: "U5X",
-  summary: "U5X is represented by a directional survey reaching 453.2 m MD, with a maximum inclination of 31.49°. Its casing and completion details are unconfirmed.",
+  summary: wellFactsheets["well-007"].summary,
   holeSections: makeHoleSections([
     { name: "Surface conductor", top: 0, bottom: 25, type: "Conductor", diameter: 30 },
     { name: "Surface casing", top: 25, bottom: 210, type: "Casing", diameter: 18.5 },
@@ -466,12 +465,8 @@ export const U5A: Well = {
 export const U6: Well = {
   id: "well-010",
   name: "U6",
-  summary: "This U6 trajectory reaches 401 m MD, with a maximum surveyed inclination of 29.59°. It is displayed separately from U6B (Wisting); its casing and completion details are unconfirmed.",
-  holeSections: makeHoleSections([
-    { name: "Surface conductor", top: 0, bottom: 35, type: "Conductor", diameter: 30 },
-    { name: "Surface casing", top: 35, bottom: 200, type: "Casing", diameter: 20 },
-    { name: "Directional hole", top: 200, bottom: 401, type: "Open hole", diameter: 12.25 },
-  ]),
+  summary: "This U6 trajectory reaches 401 m MD, with a maximum surveyed inclination of 29.59° and a maximum dogleg severity of 14.07°/30 m. Its casing and completion details are unconfirmed.",
+  holeSections: [],
   surface: {
     north: 6536029.19,
     east:  655909.81,
@@ -522,12 +517,8 @@ export const U6: Well = {
 export const U6A: Well = {
   id: "well-011",
   name: "U6A",
-  summary: "U6A is represented by a directional survey reaching 283.11 m MD, with a maximum inclination of 28.31°. Its casing and completion details are unconfirmed.",
-  holeSections: makeHoleSections([
-    { name: "Surface conductor", top: 0, bottom: 20, type: "Conductor", diameter: 30 },
-    { name: "Surface casing", top: 20, bottom: 170, type: "Casing", diameter: 18.5 },
-    { name: "Directional build", top: 170, bottom: 283, type: "Open hole", diameter: 12.25 },
-  ]),
+  summary: "U6A is represented by a directional survey reaching 283.11 m MD, with a maximum inclination of 28.31° and a maximum dogleg severity of 14.15°/30 m. Its casing and completion details are unconfirmed.",
+  holeSections: [],
   surface: {
     north: 6536029.19,
     east:  655909.81,

@@ -1,6 +1,6 @@
 import { Line } from "@react-three/drei";
 import { useMemo, useState } from "react";
-import { calculateMinimumCurvature } from "../../math/minimumCurvature.ts";
+import { calculateMinimumCurvature, estimateTrajectoryPointAtTvd } from "../../math/minimumCurvature.ts";
 import type { VisibleWell } from "../../types/visibleWell.ts";
 import { WellLabel } from "./WellLabel.tsx";
 import { MAP_CENTER } from "../../constants/map.ts";
@@ -36,7 +36,29 @@ export function WellPath({
 
   const color = isSelected ? "#ffcc00" : hovered ? "#7df9ff" : well.color;
 
-  // Guard against empty trajectory
+  const formationMarkers = useMemo(() => (well.formationTops ?? []).map((top) => {
+    const point = estimateTrajectoryPointAtTvd(trajectory, top.tvd);
+    if (!point) return null;
+    return {
+      top,
+      position: [
+        point.east + (well.surface.east - MAP_CENTER.east),
+        -(point.tvd - well.surface.elevation),
+        -(point.north + (well.surface.north - MAP_CENTER.north)),
+      ] as [number, number, number],
+    };
+  }).filter((marker): marker is { top: NonNullable<VisibleWell["formationTops"]>[number]; position: [number, number, number] } => marker !== null),
+  [trajectory, well]);
+
+  const formationVolumes = useMemo(() => (well.formationVolumes ?? []).map((volume) => {
+    return {
+      volume,
+      topTvd: volume.topTvd,
+      bottomTvd: volume.bottomTvd,
+    };
+  }), [well]);
+
+  // Guard against empty trajectory after all hooks have run.
   if (points.length < 1) {
     console.warn(`Well ${well.name}: No points to render!`);
     return <group />;
@@ -65,8 +87,37 @@ export function WellPath({
 
       {/* Well trajectory line */}
       {points.length >= 2 && (
-        <Line points={points} color={color} lineWidth={isSelected ? 6 : 3} />
+        <Line points={points} color={color} lineWidth={isSelected ? 4 : 2} />
       )}
+
+      {formationVolumes.map((layer) => {
+        const topY = -(layer.topTvd - well.surface.elevation);
+        const bottomY = -(layer.bottomTvd - well.surface.elevation);
+        const height = Math.abs(bottomY - topY);
+        const centerY = (topY + bottomY) / 2;
+
+        return (
+          <mesh key={`${layer.volume.name}-${layer.volume.topTvd}-${layer.volume.bottomTvd}`} position={[0, centerY, 0]}>
+            <boxGeometry args={[6000, height, 6000]} />
+            <meshStandardMaterial
+              color={layer.volume.color}
+              transparent
+              opacity={0.22}
+              depthWrite={false}
+              side={2}
+            />
+          </mesh>
+        );
+      })}
+
+      {formationMarkers.map((marker) => (
+        <group key={`${marker.top.name}-${marker.top.tvd}`}>
+          <mesh position={marker.position}>
+            <sphereGeometry args={[6, 24, 24]} />
+            <meshStandardMaterial color={marker.top.color ?? "#9bffca"} />
+          </mesh>
+        </group>
+      ))}
 
       {/* Well label at TD */}
       <WellLabel name={well.name} position={tdPosition} />

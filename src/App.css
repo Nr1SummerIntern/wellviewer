@@ -198,6 +198,17 @@ hr {
   margin-bottom: 6px;
 }
 
+.visibility-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 34px;
+  background: transparent;
+  color: #cbd5e1;
+  border: none;
+  cursor: pointer;
+}
+
 .well-list-item button:first-child {
   flex: 1;
   text-align: left;

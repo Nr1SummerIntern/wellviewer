@@ -110,11 +110,3 @@ code {
   background: var(--code-bg);
 }
 
-.visibility-button {
-  width: 34px;
-  background: #1e293b;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}

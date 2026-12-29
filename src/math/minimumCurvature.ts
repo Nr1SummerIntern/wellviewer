@@ -125,3 +125,78 @@ export function calculateMinimumCurvature(
   console.log(`calculateMinimumCurvature: Complete. Final TVD: ${trajectory[trajectory.length-1].tvd}m, Lateral: N=${trajectory[trajectory.length-1].north}m E=${trajectory[trajectory.length-1].east}m`);
   return trajectory;
 }
+
+export function estimateTrajectoryPoint(
+  trajectory: TrajectoryPoint[],
+  stations: SurveyStation[],
+  targetMd: number
+): TrajectoryPoint | null {
+  if (!trajectory.length || !stations.length) return null;
+
+  if (targetMd <= trajectory[0].md) return trajectory[0];
+
+  for (let i = 1; i < trajectory.length; i++) {
+    if (targetMd <= trajectory[i].md) {
+      const a = trajectory[i - 1];
+      const b = trajectory[i];
+      const t = (targetMd - a.md) / (b.md - a.md);
+      return {
+        md: targetMd,
+        inc: a.inc + (b.inc - a.inc) * t,
+        azi: a.azi + (b.azi - a.azi) * t,
+        north: a.north + (b.north - a.north) * t,
+        east: a.east + (b.east - a.east) * t,
+        tvd: a.tvd + (b.tvd - a.tvd) * t,
+      };
+    }
+
+  }
+
+  const lastPoint = trajectory[trajectory.length - 1];
+  const lastStation = stations[stations.length - 1];
+  const previousStation = stations[stations.length - 2];
+  if (!previousStation) return lastPoint;
+
+  const extraMd = targetMd - lastPoint.md;
+  const inc = toRad(lastStation.inc);
+  const azi = toRad(lastStation.azi);
+
+  return {
+    md: targetMd,
+    inc: lastStation.inc,
+    azi: lastStation.azi,
+    north: lastPoint.north + extraMd * Math.sin(inc) * Math.cos(azi),
+    east: lastPoint.east + extraMd * Math.sin(inc) * Math.sin(azi),
+    tvd: lastPoint.tvd + extraMd * Math.cos(inc),
+  };
+}
+
+export function estimateTrajectoryPointAtTvd(
+  trajectory: TrajectoryPoint[],
+  targetTvd: number
+): TrajectoryPoint | null {
+  if (!trajectory.length || targetTvd < trajectory[0].tvd || targetTvd > trajectory[trajectory.length - 1].tvd) {
+    return null;
+  }
+
+  for (let i = 1; i < trajectory.length; i++) {
+    if (targetTvd <= trajectory[i].tvd) {
+      const a = trajectory[i - 1];
+      const b = trajectory[i];
+      const intervalTvd = b.tvd - a.tvd;
+      if (intervalTvd <= 0) return null;
+
+      const t = (targetTvd - a.tvd) / intervalTvd;
+      return {
+        md: a.md + (b.md - a.md) * t,
+        inc: a.inc + (b.inc - a.inc) * t,
+        azi: a.azi + (b.azi - a.azi) * t,
+        north: a.north + (b.north - a.north) * t,
+        east: a.east + (b.east - a.east) * t,
+        tvd: targetTvd,
+      };
+    }
+  }
+
+  return trajectory[trajectory.length - 1];
+}

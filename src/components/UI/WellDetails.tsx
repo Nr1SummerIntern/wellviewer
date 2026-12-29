@@ -55,7 +55,14 @@ function Notes({ notes }: { notes?: string[] }) {
 }
 
 function HoleSections({ sections, documented }: { sections: DocumentedHoleSection[]; documented: boolean }) {
-  if (!sections.length) return null;
+  if (!sections.length) {
+    return (
+      <section className="well-details-section">
+        <h3>{documented ? "Drilled hole sections" : "Existing section data"}</h3>
+        <p>N/A</p>
+      </section>
+    );
+  }
   return (
     <section className="well-details-section">
       <h3>{documented ? "Drilled hole sections" : "Existing section data"}</h3>
@@ -120,6 +127,7 @@ export function WellDetails({ well, factsheet, availabilityNote }: Props) {
         <section className="well-details-section">
           <h3>Casing &amp; completion</h3>
           <p className="well-details-caption">Sizes are casing outside diameters. MD = measured depth.</p>
+          {factsheet.casingNote && <p className="well-details-caption">{factsheet.casingNote}</p>}
           {factsheet.casings.length ? (
             <div className="well-details-casings">
               {factsheet.casings.map((casing, index) => (
@@ -150,13 +158,6 @@ export function WellDetails({ well, factsheet, availabilityNote }: Props) {
         {factsheet?.surveyNote && <p className="well-details-survey-note">{factsheet.surveyNote}</p>}
         <p className="well-details-caption">Calculated from {well.survey.length} loaded survey stations using minimum curvature.</p>
         {stats ? <Facts facts={statFacts} /> : <p>No survey stations are loaded for this well.</p>}
-        {stats && (
-          <p className="well-details-coverage">
-            {firstMD > 0
-              ? `The survey starts at ${depthFormat.format(firstMD)} m MD. Vertical and horizontal displacements are relative to that first station; the missing interval to surface is not included.`
-              : "Survey end MD is the end of the loaded trajectory and may differ from the documented well depth."}
-          </p>
-        )}
       </section>
 
       {source ? (
@@ -176,7 +177,7 @@ export function WellDetails({ well, factsheet, availabilityNote }: Props) {
       ) : (
         <section className="well-details-section well-details-source">
           <h3>Information coverage</h3>
-          <p>No matching factsheet details are available for this trajectory. Its overview uses the loaded survey, and its existing section data has not been verified.</p>
+          <p>No matching factsheet details are available for this trajectory.</p>
           {availabilityNote && <p className="well-details-coverage">{availabilityNote}</p>}
         </section>
       )}

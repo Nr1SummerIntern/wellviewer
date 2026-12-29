@@ -16,7 +16,7 @@ const u5Casings: WellFactsheet["casings"] = [
     size: '13 3/8"',
     depth: "Shoe at 50 m MD",
     specifications: [
-      { label: "Weight", value: "72 lb/ft" },
+      { label: "Weight", value: "72 lbs" },
       { label: "Grade", value: "N-80" },
     ],
   },
@@ -25,9 +25,62 @@ const u5Casings: WellFactsheet["casings"] = [
     size: '9 5/8"',
     depth: "Shoe at 72.5 m MD",
     specifications: [
-      { label: "Weight", value: "47 lb/ft" },
+      { label: "Weight", value: "47 lbs" },
       { label: "Grade", value: "N-80" },
       { label: "Cement", value: "Not cemented" },
+    ],
+  },
+];
+
+const u6Source = {
+  filename: "Main-features-of-well-U6-rev.1.4-21.03.2023.pdf",
+  title: 'Main features of well U6 “Wisting”',
+  revision: "1.4",
+  date: "2023-03-21",
+};
+
+const u6Casings: WellFactsheet["casings"] = [
+  {
+    name: "Surface casing",
+    size: '13 3/8"',
+    depth: "Shoe at 37.5 m MD",
+    specifications: [
+      { label: "Wall thickness", value: '0.514"' },
+      { label: "Weight", value: "72 lbs" },
+      { label: "Grade", value: "N-80" },
+      { label: "Inside diameter", value: '313.6 mm / 12.347"' },
+      { label: "Cement", value: "Concrete; top of cement at surface" },
+    ],
+  },
+  {
+    name: "Intermediate casing",
+    size: '10 3/4"',
+    depth: "Shoe at 461 m MD",
+    specifications: [
+      { label: "Wall thickness", value: '0.545"' },
+      { label: "Weight", value: "60.7 lbs" },
+      { label: "Grade", value: "P110" },
+      { label: "Inside diameter", value: '245.4 mm / 9.660"' },
+      { label: "Cement", value: "Class G, 2.00 sg" },
+    ],
+  },
+];
+
+const u6HoleSections: WellFactsheet["holeSections"] = [
+  { name: '17 1/2" surface hole', bottom: 38, diameter: 17.5, type: "Drilled hole" },
+  { name: '12 1/4" intermediate hole', bottom: 465, diameter: 12.25, type: "Drilled hole" },
+  { name: '9 1/2" open hole', top: 465, bottom: 768, diameter: 9.5, type: "Open hole" },
+];
+
+const u6Groups: WellFactsheet["groups"] = [
+  {
+    title: "Wellhead & trajectory features",
+    facts: [
+      { label: "Wellhead", value: '13 5/8", threaded onto the 13 3/8" surface casing' },
+      { label: "Wellhead reference", value: "8.46 m RKB" },
+      { label: "Kickoff", value: "100 m MD" },
+      { label: "Dogleg", value: "Up to 14° (as stated on the schematic; no interval specified)" },
+      { label: "Documented open-hole end", value: "768 m MD" },
     ],
   },
 ];
@@ -48,7 +101,7 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
         size: '13 3/8"',
         depth: "Shoe at 334 m MD",
         specifications: [
-          { label: "Weight", value: "72 lb/ft" },
+          { label: "Weight", value: "72 lbs" },
           { label: "Grade", value: "N-80" },
         ],
       },
@@ -57,7 +110,7 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
         size: '10 3/4"',
         depth: '10 3/4" × 9 5/8" crossover at 122.7 m MD',
         specifications: [
-          { label: "Weight", value: "55.5 lb/ft" },
+          { label: "Weight", value: "55.5 lbs" },
           { label: "Connection", value: "BTC threads" },
         ],
       },
@@ -66,7 +119,7 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
         size: '9 5/8"',
         depth: "Casing at 240.7 m MD (as labelled on the schematic)",
         specifications: [
-          { label: "Weight", value: "47 lb/ft" },
+          { label: "Weight", value: "47 lbs" },
           { label: "Grade", value: "N-80" },
           { label: "Connection", value: "BTC threads" },
         ],
@@ -76,11 +129,14 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
         size: '9 5/8"',
         depth: "Shoe at 796 m MD",
         specifications: [
-          { label: "Weight", value: "53.5 lb/ft" },
+          { label: "Weight", value: "53.5 lbs" },
           { label: "Grade", value: "C-95" },
           { label: "Connection", value: "New VAM threads" },
         ],
       },
+    ],
+    holeSections: [
+      { name: "Lower hole", bottom: 1115, diameter: 8.5, type: "Drilled hole" },
     ],
     groups: [
       {
@@ -88,9 +144,7 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
         facts: [
           { label: "Wellhead", value: '13 5/8", 5K' },
           { label: "Wellhead reference", value: "8.25 m RKB" },
-          { label: "Lower hole", value: '8 1/2" hole drilled to 1115 m MD' },
-          { label: "Cemented interval", value: "1115–1135 m (as stated in the revised schematic)" },
-          { label: "Inclination", value: "24° indicated on the schematic" },
+          { label: "Cemented interval", value: "1115–1135 m" },
         ],
       },
       {
@@ -101,7 +155,6 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
           { label: "Depth uncertainty", value: "±2.0 m for the milling depths" },
           { label: "Well azimuth", value: "174.7° stated with the window information" },
         ],
-        notes: ["Window details are recorded on page 2 of the 8 August 2025 revision."],
       },
       {
         title: "Geology",
@@ -111,22 +164,23 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
         ],
       },
     ],
-    surveyNote: "The loaded single-shot survey ends at 1082 m MD. The revised construction drawing describes the 8 1/2\" hole to 1115 m MD and cement from 1115 to 1135 m; these annotations are retained separately and no trajectory is extrapolated.",
   },
   "well-006": {
     source: u5Source,
     summary: "U5 has 13 3/8-inch surface casing set at 50 m MD and uncemented 9 5/8-inch casing set at 72.5 m MD. Its original 6 1/8-inch open-hole branch extends to 375 m MD and is not accessible. The U5A sidetrack branches from U5 at approximately 110–120 m MD.",
     casings: u5Casings,
+    holeSections: [
+      { name: "Upper drilled hole", bottom: 73, diameter: 12.25, type: "Drilled hole" },
+      { name: "Original open hole", top: 73, bottom: 375, diameter: 6.125, type: "Open hole" },
+    ],
     groups: [
       {
         title: "Wellhead & original bore",
         facts: [
           { label: "Wellhead", value: '13 5/8", 5K' },
           { label: "Wellhead reference", value: "8.66 m RKB" },
-          { label: "Upper drilled hole", value: '12 1/4" hole drilled to 73 m MD' },
-          { label: "Original open hole", value: '6 1/8" from approximately 110–120 m to 375 m MD' },
           { label: "Documented TD", value: "375 m MD" },
-          { label: "Access", value: "Original U5 branch: not accessible (factsheet status)" },
+          { label: "Access", value: "Original U5 branch: not accessible" },
         ],
       },
       {
@@ -135,10 +189,25 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
           { label: "Kickoff from U5", value: "Approximately 110–120 m MD" },
           { label: "U5A open hole", value: '8 1/2" from 73 to 295 m MD' },
         ],
-        notes: ["The supplied U5A factsheet depicts U5 and U5A together. These casing specifications describe their shared upper well."],
+        notes: [],
       },
     ],
-    surveyNote: "The loaded U5 survey ends at 372.83 m MD. The factsheet marks the original U5 open-hole branch as not accessible; a displayed trajectory does not establish access.",
+  },
+  "well-007": {
+    source: u5Source,
+    summary: "U5X uses the casing configuration shown for U5 and U5A: 13 3/8-inch surface casing set at 50 m MD and uncemented 9 5/8-inch casing set at 72.5 m MD. The loaded U5X trajectory reaches 453.2 m MD and was cemented back in the year 2000.",
+    casings: u5Casings,
+    groups: [
+      {
+        title: "U5X trajectory",
+        facts: [
+          { label: "Loaded survey TD", value: "453.2 m MD" },
+          { label: "Maximum inclination", value: "31.49°" },
+          { label: "Cemented back", value: "Year 2000" },
+        ],
+      },
+    ],
+    casingNote: "The casing data is reproduced from the U5/U5A factsheet.",
   },
   "well-008": {
     source: u5Source,
@@ -158,63 +227,16 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
           { label: "Documented U5A TD", value: "295 m MD" },
           { label: "Original U5 branch", value: '6 1/8" open hole to 375 m MD; marked not accessible' },
         ],
-        notes: ["Casing details refer to the shared upper U5/U5A assembly. The inaccessible original U5 branch and the U5A sidetrack are separate bores."],
+        notes: [],
       },
     ],
-    surveyNote: "The loaded U5A survey ends at 287.69 m MD; the documented sidetrack TD is 295 m MD.",
   },
   "well-012": {
-    source: {
-      filename: "Main-features-of-well-U6-rev.1.4-21.03.2023.pdf",
-      title: 'Main features of well U6 “Wisting” / U6B survey',
-      revision: "1.4",
-      date: "2023-03-21",
-    },
+    source: u6Source,
     summary: "U6B (Wisting) is a near-horizontal test well with 13 3/8-inch surface casing set at 37.5 m MD and 10 3/4-inch P110 intermediate casing set at 461 m MD. It kicks off at 100 m MD and continues into a 9 1/2-inch open-hole interval from 465 to 768 m MD.",
-    casings: [
-      {
-        name: "Surface casing",
-        size: '13 3/8"',
-        depth: "Shoe at 37.5 m MD",
-        specifications: [
-          { label: "Wall thickness", value: '0.514"' },
-          { label: "Weight", value: "72 lb/ft" },
-          { label: "Grade", value: "N-80" },
-          { label: "Inside diameter", value: '313.6 mm / 12.347"' },
-          { label: "Cement", value: "Concrete; top of cement at surface" },
-        ],
-      },
-      {
-        name: "Intermediate casing",
-        size: '10 3/4"',
-        depth: "Shoe at 461 m MD",
-        specifications: [
-          { label: "Wall thickness", value: '0.545"' },
-          { label: "Weight", value: "60.7 lb/ft" },
-          { label: "Grade", value: "P110" },
-          { label: "Inside diameter", value: '245.4 mm / 9.660"' },
-          { label: "Cement", value: "Class G, 2.00 sg" },
-        ],
-      },
-    ],
-    holeSections: [
-      { name: '17 1/2" surface hole', bottom: 38, diameter: 17.5, type: "Drilled hole" },
-      { name: '12 1/4" intermediate hole', bottom: 465, diameter: 12.25, type: "Drilled hole" },
-      { name: '9 1/2" open hole', top: 465, bottom: 768, diameter: 9.5, type: "Open hole" },
-    ],
-    groups: [
-      {
-        title: "Wellhead & trajectory features",
-        facts: [
-          { label: "Wellhead", value: '13 5/8", threaded onto the 13 3/8" surface casing' },
-          { label: "Wellhead reference", value: "8.46 m RKB" },
-          { label: "Kickoff", value: "100 m MD" },
-          { label: "Dogleg", value: "Up to 14° (as stated on the schematic; no interval specified)" },
-          { label: "Documented open-hole end", value: "768 m MD" },
-        ],
-      },
-    ],
-    surveyNote: "The source is titled U6 “Wisting”; its survey page explicitly identifies U6B (Wisting Well), matching this well. The loaded survey ends at 738.4 m MD; the construction schematic extends to 768 m MD.",
+    casings: u6Casings,
+    holeSections: u6HoleSections,
+    groups: u6Groups,
   },
   "well-014": {
     source: {
@@ -244,7 +266,7 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
           { label: "Wall thickness", value: '0.625"' },
           { label: "Grade", value: "API 5L-X56" },
           { label: "Connection", value: "RL-4S BOX × PIN" },
-          { label: "Inside diameter", value: '18.63" (as stated in factsheet)' },
+          { label: "Inside diameter", value: '18.63"' },
         ],
       },
       {
@@ -271,7 +293,6 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
           { label: "Wellhead", value: '30", at 8.55 m RKB' },
           { label: "Casing hanger flange", value: '20", 1750 psi, at 7.98 m RKB' },
           { label: "Strain gauges", value: "Mounted on the wellhead to measure applied forces" },
-          { label: "Documented hole end", value: "896.5 m MD" },
         ],
       },
       {
@@ -281,10 +302,8 @@ export const wellFactsheets: Record<string, WellFactsheet> = {
         ],
       },
     ],
-    surveyNote: "The loaded survey covers 9.54–890.58 m MD. The construction schematic extends to 896.5 m MD. Calculated coordinates start at the first loaded station; the unsurveyed surface interval is not reconstructed.",
   },
 };
 
 export const factsheetAvailability: Record<string, string> = {
-  "well-010": "The supplied U6 factsheet describes Wisting and labels its survey U6B. Its construction details are shown under U6B (Wisting), rather than assigned to this separate U6 trajectory.",
 };

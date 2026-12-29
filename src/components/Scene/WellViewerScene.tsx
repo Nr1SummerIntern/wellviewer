@@ -52,13 +52,7 @@ function UllrigModel() {
         </mesh>
       ))}
 
-      {[-1, 1].map((side) => (
-        <mesh key={`z-${side}`} position={[0, 95, side * 30]} rotation={[side * 0.3, 0, 0]}>
-          <boxGeometry args={[10, 180, 10]} />
-          <meshStandardMaterial color="#b4bec8" metalness={0.35} roughness={0.72} />
-        </mesh>
-      ))}
-
+     
       <mesh position={[0, 50, 0]}>
         <boxGeometry args={[65, 12, 65]} />
         <meshStandardMaterial color="#b9c4cf" metalness={0.35} roughness={0.72} />

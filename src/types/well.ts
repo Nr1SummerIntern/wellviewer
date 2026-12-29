@@ -30,6 +30,19 @@ export interface HoleSection {
   notes?: string;
 }
 
+export interface FormationTop {
+  name: string;
+  tvd: number;
+  color?: string;
+}
+
+export interface FormationVolume {
+  name: string;
+  topTvd: number;
+  bottomTvd: number;
+  color: string;
+}
+
 export interface Well {
   id: string;
   name: string;
@@ -39,5 +52,7 @@ export interface Well {
   surface: SurfaceLocation;
   survey: SurveyStation[];
   holeSections?: HoleSection[];
+  formationTops?: FormationTop[];
+  formationVolumes?: FormationVolume[];
   summary?: string;
 }

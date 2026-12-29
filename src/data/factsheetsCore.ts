@@ -18,7 +18,7 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         depth: "Shoe at 354 m MD",
         specifications: [
           { label: "Wall thickness", value: '0.514"' },
-          { label: "Nominal weight", value: "72 lb/ft" },
+          { label: "Nominal weight", value: "72 lbs" },
           { label: "Grade", value: "N-80" },
           { label: "Inside diameter", value: '313.6 mm / 12.347"' },
           { label: "Cement", value: "Class G, 1.90 sg" },
@@ -32,7 +32,6 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         facts: [
           { label: "Wellhead", value: '13 5/8", 5K' },
           { label: "Wellhead reference", value: "8.78 m RKB" },
-          { label: "Deepest drilled section", value: "1324 m MD" },
           { label: "Near point with U2", value: "500 m MD" },
         ],
       },
@@ -51,7 +50,6 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
       { name: "Reduced open hole", top: 1288.8, bottom: 1306.5, type: "Open hole", diameter: 7.875 },
       { name: "Bottom open hole", top: 1306.5, bottom: 1324, type: "Open hole", diameter: 5.5 },
     ],
-    surveyNote: "The supplied single-shot survey ends at 950 m MD. The documented drilled depth is 1324 m MD; the loaded trajectory does not cover the full well.",
   },
   "well-003": {
     source: {
@@ -68,7 +66,7 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         depth: "Shoe at 1520 m MD",
         specifications: [
           { label: "Wall thickness", value: '0.514"' },
-          { label: "Nominal weight", value: "72 lb/ft" },
+          { label: "Nominal weight", value: "72 lbs" },
           { label: "Grade", value: "N-80" },
           { label: "Inside diameter", value: '313.6 mm / 12.347"' },
           { label: "Cement", value: "Class G; 1.61 sg lead, 1.89 sg tail" },
@@ -80,7 +78,7 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         size: '10 3/4"',
         depth: "Crossover to 9 5/8-inch at 229 m MD",
         specifications: [
-          { label: "Nominal weight", value: "45.5 lb/ft" },
+          { label: "Nominal weight", value: "45.5 lbs" },
           { label: "Grade", value: "N-80" },
         ],
       },
@@ -89,7 +87,7 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         size: '9 5/8"',
         depth: "Below crossover at 229 m MD; bullnose at 2010 m MD",
         specifications: [
-          { label: "Nominal weight", value: "47 lb/ft" },
+          { label: "Nominal weight", value: "47 lbs" },
           { label: "Grade", value: "N-80" },
         ],
       },
@@ -100,8 +98,6 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         facts: [
           { label: "Wellhead", value: '13 5/8", 5K' },
           { label: "Wellhead reference", value: "8.75 m RKB" },
-          { label: "Upper drilled-hole size", value: '17 1/2"' },
-          { label: "Lower drilled hole", value: '12 1/4", drilled to 2020 m MD' },
         ],
       },
       {
@@ -121,10 +117,12 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
           { label: "Test date", value: "17 December 2021" },
           { label: "Fluid condition", value: "Freshwater column in the hole" },
         ],
-        notes: ["This records the historical pressure test stated in the factsheet."],
       },
     ],
-    surveyNote: "The loaded survey ends at 2000 m MD; the factsheet documents drilling to 2020 m MD.",
+    holeSections: [
+      { name: "Upper drilled hole", top: 0, bottom: 1520, diameter: 17.5, type: "Drilled hole" },
+      { name: "Lower drilled hole", top: 1520, bottom: 2020, diameter: 12.25, type: "Drilled hole" },
+    ],
   },
   "well-005": {
     source: {
@@ -140,7 +138,7 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         size: '13 3/8"',
         depth: "Shoe at 50 m MD",
         specifications: [
-          { label: "Nominal weight", value: "72 lb/ft" },
+          { label: "Nominal weight", value: "72 lbs" },
           { label: "Grade", value: "N-80" },
         ],
       },
@@ -149,9 +147,9 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         size: '10 3/4"',
         depth: "Crossover to 9 5/8-inch at 230 m MD",
         specifications: [
-          { label: "Nominal weight", value: "55.5 lb/ft" },
+          { label: "Nominal weight", value: "55.5 lbs" },
           { label: "Grade", value: "N-80" },
-          { label: "Inclination at crossover", value: "18°" },
+          { label: "Inclination at crossover with 9 5/8-inch casing", value: "18°" },
         ],
       },
       {
@@ -159,20 +157,9 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         size: '9 5/8"',
         depth: "Below crossover at 230 m MD; bore accessible to 1015 m MD",
         specifications: [
-          { label: "Nominal weight", value: "47 lb/ft" },
+          { label: "Nominal weight", value: "47 lbs" },
           { label: "Grade", value: "N-80" },
           { label: "Latch couplings", value: "Six, at 525, 560, 585, 937, 964 and 999 m MD" },
-        ],
-      },
-      {
-        name: "Lateral casing",
-        size: '7"',
-        depth: "Window at 555 m MD; lateral TD at 998 m MD",
-        specifications: [
-          { label: "Nominal weight", value: "26 lb/ft" },
-          { label: "Grade", value: "N-80" },
-          { label: "Latch couplings", value: "Three, at 900, 925 and 949 m MD" },
-          { label: "Joints above latch couplings", value: 'One 7", 29 lb/ft, 13Cr joint above each coupling' },
         ],
       },
     ],
@@ -189,7 +176,6 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         ],
       },
     ],
-    surveyNote: "The factsheet provides separate surveys for the 9 5/8-inch main bore and 7-inch lateral. The viewer currently loads one U4 trajectory; the lateral is described here but is not plotted separately. Documented accessibility is distinct from the loaded survey endpoint.",
   },
   "well-015": {
     source: {
@@ -200,12 +186,41 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
     },
     summary: "U4A is the 7-inch lateral of U4, branching through the window at 555 m MD and reaching 998 m MD.",
     casings: [
+       {
+        name: "Surface casing",
+        size: '13 3/8"',
+        depth: "Shoe at 50 m MD",
+        specifications: [
+          { label: "Nominal weight", value: "72 lbs" },
+          { label: "Grade", value: "N-80" },
+        ],
+      },
+      {
+        name: "Upper casing",
+        size: '10 3/4"',
+        depth: "Crossover to 9 5/8-inch at 230 m MD",
+        specifications: [
+          { label: "Nominal weight", value: "55.5 lbs" },
+          { label: "Grade", value: "N-80" },
+          { label: "Inclination at crossover with 9 5/8-inch casing", value: "18°" },
+        ],
+      },
+      {
+        name: "Main-bore casing",
+        size: '9 5/8"',
+        depth: "Below crossover at 230 m MD",
+        specifications: [
+          { label: "Nominal weight", value: "47 lbs" },
+          { label: "Grade", value: "N-80" },
+          { label: "Latch couplings", value: "at 525 m MD" },
+        ],
+      },
       {
         name: "Lateral casing",
         size: '7"',
         depth: "Window at 555 m MD; lateral TD at 998 m MD",
         specifications: [
-          { label: "Nominal weight", value: "26 lb/ft" },
+          { label: "Nominal weight", value: "26 lbs" },
           { label: "Grade", value: "N-80" },
           { label: "Latch couplings", value: "Three, at 900, 925 and 949 m MD" },
         ],
@@ -218,7 +233,7 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
           { label: "Branch", value: "U4" },
           { label: "Window", value: "555 m MD" },
           { label: "Lateral TD", value: "998 m MD" },
-          { label: "Latch couplings", value: "Three, at 900, 925 and 949 m MD" },
+          { label: "Latch couplings", value: "Three, at 900, 925 and 949 m MD. 13 Cr above each coupling" },
         ],
       },
     ],
@@ -245,7 +260,7 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         depth: "Shoe at 42.4 m MD",
         specifications: [
           { label: "Wall thickness", value: '0.514"' },
-          { label: "Nominal weight", value: "72 lb/ft" },
+          { label: "Nominal weight", value: "72 lbs" },
           { label: "Grade", value: "N-80" },
           { label: "Inside diameter", value: '313.6 mm / 12.347"' },
         ],
@@ -256,23 +271,25 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         depth: "Shoe at 210 m MD",
         specifications: [
           { label: "Wall thickness", value: '0.545"' },
-          { label: "Nominal weight", value: "53.5 lb/ft" },
+          { label: "Nominal weight", value: "53.5 lbs" },
           { label: "Grade", value: "P110" },
           { label: "Connection / designation", value: "VAM 21 CWD R3" },
           { label: "Inside diameter", value: '216.8 mm / 8.535"' },
           { label: "Cement", value: "Class G, 1.90 sg" },
         ],
-        notes: ["Custom elastomers are vulcanized to the casing wall to simulate faults in the cement; the compound is designed to mimic water on an acoustic log."],
+        notes: ["A special blend of elastomers have been vulcanized to the casing wall to simulate faults within the cement.The compound mixture is designed to mimic water on an accoustic log"],
       },
+    ],
+    holeSections: [
+      { name: "Upper drilled hole", top: 0, bottom: 17.6, diameter: 17.5, type: "Drilled hole" },
+      { name: "Lower drilled hole", top: 17.6, bottom: 214, diameter: 12.5, type: "Drilled hole" },
     ],
     groups: [
       {
-        title: "Wellhead & drilled hole",
+        title: "Wellhead",
         facts: [
           { label: "Wellhead", value: '13 5/8", threaded onto 9 5/8" VAM 21' },
-          { label: "Wellhead reference", value: "TBA m RKB, as stated in the factsheet" },
-          { label: "Upper drilled hole", value: '17 1/2", drilled to 17.6 m MD' },
-          { label: "Lower drilled hole", value: '12 1/2", drilled to 214 m MD' },
+          { label: "Wellhead reference", value: "TBA m RKB" },
         ],
       },
       {
@@ -283,6 +300,5 @@ export const coreFactsheets: Record<string, WellFactsheet> = {
         ],
       },
     ],
-    surveyNote: "No survey has been taken in U7. The factsheet assumes approximately the same trajectory as U3 to 150 m MD. The displayed U7 path and its calculated statistics are based on this assumed trajectory, not a measured U7 survey.",
   },
 };

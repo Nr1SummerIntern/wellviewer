@@ -34,5 +34,6 @@ export interface WellFactsheet {
   casings: CasingDetail[];
   groups: FactGroup[];
   holeSections?: DocumentedHoleSection[];
+  casingNote?: string;
   surveyNote?: string;
 }
